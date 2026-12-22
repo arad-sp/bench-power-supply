@@ -12,9 +12,10 @@ I need an adjustable, current-limited power source to test my own circuits safel
 
 ## Build log
 | Date | What I did |
-|---|---|---|
+|---|---|
 | Dec 19, 2026 | Sorted resistors with a multimeter. Soldered my first joints: 5× 10K, 2× 1K, 2× 27K, 1× 2K2. Checked each with the meter. |
 | Dec 21, 2026 | Soldered the rest of the resistors (33, 82, 220, 3K9, 4K7, 1K5, 270K, 2× 56K, 2K2, 2K2/1W, 0.47 Ω/5 W). **All 22 resistors done.** Lost the 56Ks, so drove to Sayal Electronics and bought replacements plus heatsink parts for the power transistor. |
+| Dec 22, 2026 | Soldered the diodes (4× 1N5408 bridge, 1N4004, 4× 1N4148, 2× 5V1 zeners), small capacitors, 9014/9015 transistors, 2× 47 µF and 10 µF electrolytics, 100K trimmer position, fan header, both knob connectors, and the AC-in and output terminals. Redid one rough joint. Beep-tested the capacitor legs and fan pins: no shorts. Found that the trimmer marked 103 (10K) is in a spot the board labels 100K; still to resolve. |
 
 ## Test
 _Coming: no-load voltage range, voltage under load, current-limit accuracy, ripple._
@@ -34,6 +35,10 @@ _Coming._
 - Resistors also have a power rating. The 2K2 that drains the main capacitor carries about 0.5 W (P = V²/R ≈ 33²/2200), so it needs the thick 1 W part, not a 1/4 W one.
 - Parts that get hot (the 0.47 Ω / 5 W current-sense resistor) sit raised off the board so air can cool them.
 - Small glass parts with a black band are diodes, not resistors. They only work one way round, and a meter's Ω reading on them means nothing.
+- Four diodes in a bridge turn AC into bumpy DC. The large capacitor then fills the dips, and a bigger load makes the dips deeper.
+- A zener diode holds a steady voltage, like the overflow drain on a sink.
+- Electrolytic capacitors have a direction: the stripe marks the negative leg. Fitted backwards, they can burst.
+- Three-digit codes give two digits plus the number of zeros: 104 on a capacitor is 100,000 pF (0.1 µF), and 103 on a trimmer is 10,000 Ω (10K). Check the code before soldering.
 
 **Soldering**
 - Heat the leg and the pad together for about 2 seconds, then feed solder to the joint, not the iron. Solder away first, then iron away.
@@ -47,6 +52,6 @@ _Coming._
 - Screw sizes matter: 4-40 ≈ M3, while 6-32 is too thick and 2-56 too thin. Screw and nut must be the same thread.
 
 ## Photos
-| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) |
-|---|---|---|
-| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) |
+| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) |
+|---|---|---|---|
+| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) |
