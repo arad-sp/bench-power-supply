@@ -16,6 +16,7 @@ I need an adjustable, current-limited power source to test my own circuits safel
 | Dec 19, 2026 | Sorted resistors with a multimeter. Soldered my first joints: 5× 10K, 2× 1K, 2× 27K, 1× 2K2. Checked each with the meter. |
 | Dec 21, 2026 | Soldered the rest of the resistors (33, 82, 220, 3K9, 4K7, 1K5, 270K, 2× 56K, 2K2, 2K2/1W, 0.47 Ω/5 W). **All 22 resistors done.** Lost the 56Ks, so drove to Sayal Electronics and bought replacements plus heatsink parts for the power transistor. |
 | Dec 22, 2026 | Soldered the diodes (4× 1N5408 bridge, 1N4004, 4× 1N4148, 2× 5V1 zeners), small capacitors, 9014/9015 transistors, 2× 47 µF and 10 µF electrolytics, 100K trimmer position, fan header, both knob connectors, and the AC-in and output terminals. Redid one rough joint. Beep-tested the capacitor legs and fan pins: no shorts. Found that the trimmer marked 103 (10K) is in a spot the board labels 100K; still to resolve. |
+| Dec 23, 2026 | **All board parts soldered.** Added 3 chip sockets, the LED, the 7824 regulator, the D882 with its small heatsink, the 3300 µF main capacitor, and the D1047 power transistor on a large heatsink. The D1047 is insulated with thermal tape and a nylon washer, and the meter showed no connection from its middle leg to the screw or the heatsink. Bought a 100K trimmer, a 2 A slow-blow fuse and holder, and a 10 Ω / 15 W test load. Not powered yet. |
 
 ## Test
 _Coming: no-load voltage range, voltage under load, current-limit accuracy, ripple._
@@ -50,8 +51,12 @@ _Coming._
 - The power transistor's metal back is electrically live. It mounts on a heatsink through an insulating pad, with a nylon shoulder washer so the screw can't touch it either.
 - Heatsinks are rated in °C/W: lower is better. Bigger fins cool more.
 - Screw sizes matter: 4-40 ≈ M3, while 6-32 is too thick and 2-56 too thin. Screw and nut must be the same thread.
+- The only thing between the transistor and the heatsink should be the thermal tape. I first put the washer there, which would have left an air gap that traps heat. The washer goes under the screw head.
+- Peel the backing off both sides of thermal tape. I missed this the first time and had to redo it.
+- The large heatsink's fins sat too close to nearby parts, so I raised it until there was a clear gap.
+- Check direction before soldering. My 7824 was in backwards at first, and a photo check caught it in time.
 
 ## Photos
-| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) |
-|---|---|---|---|
-| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) |
+| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) |
+|---|---|---|---|---|
+| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) | ![All parts soldered](photos/2026-12-23-board-complete.jpg) |
