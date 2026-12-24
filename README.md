@@ -55,6 +55,7 @@ _Coming._
 - Peel the backing off both sides of thermal tape. I missed this the first time and had to redo it.
 - The large heatsink's fins sat too close to nearby parts, so I raised it until there was a clear gap.
 - Check direction before soldering. My 7824 was in backwards at first, and a photo check caught it in time.
+- Why the D1047 needs insulating tape and a shoulder washer but the D882 doesn't: the D1047's live metal back is bolted to a large heatsink that could short the circuit. The D882 sits on its own small, isolated heatsink that doesn't touch anything else.
 
 ## Photos
 | First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) |
