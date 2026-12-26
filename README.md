@@ -17,6 +17,7 @@ I need an adjustable, current-limited power source to test my own circuits safel
 | Dec 21, 2026 | Soldered the rest of the resistors (33, 82, 220, 3K9, 4K7, 1K5, 270K, 2× 56K, 2K2, 2K2/1W, 0.47 Ω/5 W). **All 22 resistors done.** Lost the 56Ks, so drove to Sayal Electronics and bought replacements plus heatsink parts for the power transistor. |
 | Dec 22, 2026 | Soldered the diodes (4× 1N5408 bridge, 1N4004, 4× 1N4148, 2× 5V1 zeners), small capacitors, 9014/9015 transistors, 2× 47 µF and 10 µF electrolytics, 100K trimmer position, fan header, both knob connectors, and the AC-in and output terminals. Redid one rough joint. Beep-tested the capacitor legs and fan pins: no shorts. Found that the trimmer marked 103 (10K) is in a spot the board labels 100K; still to resolve. |
 | Dec 23, 2026 | **All board parts soldered.** Added 3 chip sockets, the LED, the 7824 regulator, the D882 with its small heatsink, the 3300 µF main capacitor, and the D1047 power transistor on a large heatsink. The D1047 is insulated with thermal tape and a nylon washer, and the meter showed no connection from its middle leg to the screw or the heatsink. Bought a 100K trimmer, a 2 A slow-blow fuse and holder, and a 10 Ω / 15 W test load. Not powered yet. |
+| Dec 25, 2026 | **Wired and ready for first power-up.** Soldered the voltage and current knobs to their cables and checked that each one goes from 0 to about 10K. Wired the 24 V AC adapter to the board through a 2 A slow-blow fuse. Beep tests before power: no short on the AC input or the output, the fuse is good, and both supply wires connect end to end. The three op-amp chips are still out until the voltages are checked. Not powered yet. |
 
 ## Test
 _Coming: no-load voltage range, voltage under load, current-limit accuracy, ripple._
@@ -57,7 +58,16 @@ _Coming._
 - Check direction before soldering. My 7824 was in backwards at first, and a photo check caught it in time.
 - Why the D1047 needs insulating tape and a shoulder washer but the D882 doesn't: the D1047's live metal back is bolted to a large heatsink that could short the circuit. The D882 sits on its own small, isolated heatsink that doesn't touch anything else.
 
+**Wiring and fuses**
+- A fuse is a thin wire that melts if too much current flows. It sits in series with one supply wire, so with the fuse out, that path is open. My 24 V wire didn't beep until I put the fuse in.
+- A slow-blow fuse allows the short rush of current when the large capacitor first charges, but still blows if the overload lasts.
+- Hook stranded wire clockwise around a screw, the same way the screw turns, so tightening pulls it in. Twist it tight and keep the bare end short. My first try frayed badly and I redid it.
+- Don't put solder on wire ends that go under a screw. Bare copper grips better.
+- Only strip what fits inside the terminal block. Bare wire sticking out can touch its neighbour.
+- Test the board for shorts before connecting the adapter. Once it's connected, the meter can beep through the adapter and hide a real short.
+- A knob here is a 10K variable resistor. The middle leg slides between the two ends, so I used the meter to find which end reads 0 when turned fully left.
+
 ## Photos
-| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) |
-|---|---|---|---|---|
-| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) | ![All parts soldered](photos/2026-12-23-board-complete.jpg) |
+| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) | Wired, not powered yet (Dec 25) |
+|---|---|---|---|---|---|
+| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) | ![All parts soldered](photos/2026-12-23-board-complete.jpg) | ![Adapter, fuse and board wired](photos/2026-12-25-wired-not-powered.jpg) |
