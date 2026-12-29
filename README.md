@@ -6,8 +6,9 @@ My first hardware project: a linear bench power supply soldered from a through-h
 I need an adjustable, current-limited power source to test my own circuits safely.
 
 ## Design
-- Input: 24 V AC wall adapter (sealed; I never wire to mains)
-- Output: 0–30 V DC adjustable, 2 mA–3 A current limit
+- Input: 16.5 V AC, 40 VA wall adapter (sealed; I never wire to mains). The build started with a 24 V AC adapter, which put too much voltage across the op-amps.
+- Kit rating: 0–30 V DC adjustable, 2 mA–3 A current limit
+- Measured with this adapter: 0–22.6 V with no load, tested up to about 0.53 A so far
 - Parts: 3× TL081 op-amps, D1047 power transistor, 0.47 Ω/5 W current-sense resistor
 
 ## Build log
@@ -20,6 +21,7 @@ I need an adjustable, current-limited power source to test my own circuits safel
 | Dec 25, 2026 | **Wired and ready for first power-up.** Soldered the voltage and current knobs to their cables and checked that each one goes from 0 to about 10K. Wired the 24 V AC adapter to the board through a 2 A slow-blow fuse. Beep tests before power: no short on the AC input or the output, the fuse is good, and both supply wires connect end to end. The three op-amp chips are still out until the voltages are checked. Not powered yet. |
 | Dec 26, 2026 | **First power-up: no smoke, and both supply voltages are right.** Tested with the three op-amp chips out. The total across two of the chips would be 42.1 V, which is too much for the TL081CP, so they stay out until the supply voltage is lowered. |
 | Dec 29, 2026 | **Board matches the schematic.** With the adapter unplugged and the chips out, I checked the real board against my KiCad schematic with the meter. Every check passed (table below). Next: swap the 24 V AC adapter for a 16.5 V AC one, measure the supply again, then fit the chips. |
+| Dec 29, 2026 (evening) | **It works.** Swapped in the 16.5 V AC adapter, measured the supply again with the chips out, then fitted all three op-amps. A wire had come off the voltage knob, so I re-soldered it. The output adjusts smoothly from 0 to 22.6 V, holds 5 V steady into a 9.4 Ω load, and the current limit works. |
 
 ## Test
 **First power-up, op-amp chips out (Dec 26)**
@@ -49,10 +51,32 @@ The TL081CP datasheet (TI SLOS081, rev. O) recommends 40 V at most and lists 42 
 | Current knob connector to the output minus | About 33 Ω at one end | 33.6 Ω, other end open |
 | 0.47 Ω current-sense resistor, by difference | About 0.5 Ω | 33.6 − 33.0 = 0.6 Ω |
 
-_Coming: output voltage range, voltage under load, current-limit accuracy, ripple._
+**Supply with the 16.5 V AC adapter, op-amp chips out (Dec 29)**
+
+| What I measured | With 24 V AC | With 16.5 V AC |
+|---|---|---|
+| Main DC voltage | 36.9 V | **24.7 V** |
+| Negative supply | -5.24 V | **about -5.2 V** |
+| Total across the two op-amps that use both | 42.1 V (too high) | **29.9 V** |
+
+**Working supply (Dec 29)**
+
+| Test | Result |
+|---|---|
+| Output range, no load | 0 to 22.6 V, smooth |
+| Load resistor (marked 10 Ω, 15 W) | 9.4 Ω measured |
+| 5 V setting, no load | 5.03 V |
+| 5 V setting, 9.4 Ω load (about 0.53 A) | 5.01 V |
+| Change from no load to load | 0.02 V, about 0.4% |
+| Current limit at minimum, same load | 0.10 V, so about 11 mA; limit LED on |
+| Limit LED turns off when raising the limit | At about 4.7 to 4.9 V, so about 0.5 A |
+
+Currents are calculated from the measured voltage and resistance, not measured directly.
+
+_Still to test: ripple, higher currents, and heatsink temperature on longer runs._
 
 ## Results
-_Coming._
+A working adjustable supply: 0 to 22.6 V with no load, a 0.02 V change when a 0.53 A load is connected, and a working current limit. The lower input voltage costs some of the kit's 30 V range, but keeps the op-amps well inside their ratings.
 
 ## What I learned
 **Measuring**
@@ -109,6 +133,6 @@ _Coming._
 - Check every part's limits against the real supply voltage before buying. That would have caught the 24 V adapter problem early.
 
 ## Photos
-| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) | Wired, not powered yet (Dec 25) | First power-up (Dec 26) |
-|---|---|---|---|---|---|---|
-| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) | ![All parts soldered](photos/2026-12-23-board-complete.jpg) | ![Adapter, fuse and board wired](photos/2026-12-25-wired-not-powered.jpg) | ![First power-up](photos/2026-12-26-first-power-up.jpg) |
+| First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) | Wired, not powered yet (Dec 25) | First power-up (Dec 26) | Working under load (Dec 29) |
+|---|---|---|---|---|---|---|---|
+| ![First solder joints](photos/2026-12-19-first-joints.jpg) | ![Board front](photos/2026-12-21-board-front.jpg) | ![All resistors](photos/2026-12-21-all-resistors.jpg) | ![Board after Dec 22](photos/2026-12-22-board-front.jpg) | ![All parts soldered](photos/2026-12-23-board-complete.jpg) | ![Adapter, fuse and board wired](photos/2026-12-25-wired-not-powered.jpg) | ![First power-up](photos/2026-12-26-first-power-up.jpg) | ![5.00 V into the load resistor](photos/2026-12-29-working-under-load.jpg) |
