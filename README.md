@@ -1,9 +1,9 @@
 # 0–30 V / 3 A Linear Bench Power Supply (Kit Build)
 
-My first hardware project: a linear bench power supply soldered from a through-hole kit, then tested and measured.
+My first hardware project: a linear bench power supply soldered from a through hole kit, then tested and measured.
 
 ## Problem
-I need an adjustable, current-limited power source to test my own circuits safely.
+I need an adjustable, current limited power source to test my own circuits safely.
 
 ## Design
 - Input: 16.5 V AC, 40 VA wall adapter (sealed; I never wire to mains). The build started with a 24 V AC adapter, which put too much voltage across the op-amps.
