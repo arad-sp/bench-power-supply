@@ -19,6 +19,7 @@ I need an adjustable, current-limited power source to test my own circuits safel
 | Dec 23, 2026 | **All board parts soldered.** Added 3 chip sockets, the LED, the 7824 regulator, the D882 with its small heatsink, the 3300 µF main capacitor, and the D1047 power transistor on a large heatsink. The D1047 is insulated with thermal tape and a nylon washer, and the meter showed no connection from its middle leg to the screw or the heatsink. Bought a 100K trimmer, a 2 A slow-blow fuse and holder, and a 10 Ω / 15 W test load. Not powered yet. |
 | Dec 25, 2026 | **Wired and ready for first power-up.** Soldered the voltage and current knobs to their cables and checked that each one goes from 0 to about 10K. Wired the 24 V AC adapter to the board through a 2 A slow-blow fuse. Beep tests before power: no short on the AC input or the output, the fuse is good, and both supply wires connect end to end. The three op-amp chips are still out until the voltages are checked. Not powered yet. |
 | Dec 26, 2026 | **First power-up: no smoke, and both supply voltages are right.** Tested with the three op-amp chips out. The total across two of the chips would be 42.1 V, which is too much for the TL081CP, so they stay out until the supply voltage is lowered. |
+| Dec 29, 2026 | **Board matches the schematic.** With the adapter unplugged and the chips out, I checked the real board against my KiCad schematic with the meter. Every check passed (table below). Next: swap the 24 V AC adapter for a 16.5 V AC one, measure the supply again, then fit the chips. |
 
 ## Test
 **First power-up, op-amp chips out (Dec 26)**
@@ -30,6 +31,23 @@ I need an adjustable, current-limited power source to test my own circuits safel
 | Total across the two op-amps that use both | 36 V or less | **42.1 V (too high)** |
 
 The TL081CP datasheet (TI SLOS081, rev. O) recommends 40 V at most and lists 42 V as the absolute maximum, and another section of it says 36 V. Planned fix: a 16.5 V AC adapter, which should bring the total to about 30 V. The trade-off is a lower maximum output, about 16 to 18 V (estimated, not measured yet).
+
+**Board against schematic, adapter unplugged, op-amp chips out (Dec 29)**
+
+| What I checked | Expected | Result |
+|---|---|---|
+| Pin 7 of all three chip sockets to the main capacitor's plus | Beep | Beep |
+| Pin 4 of U2 to pin 4 of U3 | Beep | Beep |
+| Pin 4 of U1 to the output minus | Beep | Beep |
+| U2 pins 1 and 5 to the two ends of the trimmer | Beep | Beep, both |
+| Trimmer's middle leg to the output minus | About 270 kΩ | 0.26 MΩ |
+| D1047 middle leg to its mounting screw | No beep | No beep |
+| AC input, middle terminal to an outer one | No beep | No beep |
+| D882 middle leg to the main capacitor's plus | Beep | Beep |
+| D882 emitter to the D1047's base | Beep | Beep |
+| Voltage knob connector | One end goes to the output minus | Found it |
+| Current knob connector to the output minus | About 33 Ω at one end | 33.6 Ω, other end open |
+| 0.47 Ω current-sense resistor, by difference | About 0.5 Ω | 33.6 − 33.0 = 0.6 Ω |
 
 _Coming: output voltage range, voltage under load, current-limit accuracy, ripple._
 
@@ -83,6 +101,12 @@ _Coming._
 - A 24 V AC adapter doesn't give 24 V DC. The capacitor charges to the peak of the AC, so I measured 36.9 V.
 - The large capacitor stays charged after the power is off. Wait until the meter reads below 1 V before touching the board.
 - Alligator clips are too big for small parts. One touched the wrong leg and I read 0.55 V instead of 5 V. The bare probe tips gave -5.24 V.
+
+**Checking a board against its schematic**
+- From the back of the board, everything is mirrored. I first touched pin 6 instead of pin 7 because I counted from the front view.
+- The square pad marks pin 1 of a chip socket.
+- Very small resistances are hard to read directly: 0.47 Ω showed as 0.1 to 0.3 Ω with a low meter battery. Measuring a 33 Ω path with and without that resistor in it, then subtracting, gave a much better answer.
+- Check every part's limits against the real supply voltage before buying. That would have caught the 24 V adapter problem early.
 
 ## Photos
 | First joints (Dec 19) | Board after day 2 (Dec 21) | All 22 resistors (Dec 21) | Diodes, capacitors, connectors (Dec 22) | All parts soldered (Dec 23) | Wired, not powered yet (Dec 25) | First power-up (Dec 26) |
