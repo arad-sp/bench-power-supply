@@ -1,4 +1,4 @@
-# 0–30 V / 3 A Linear Bench Power Supply (Kit Build)
+# Adjustable Linear Bench Power Supply (Kit Build)
 
 My first hardware project: a linear bench power supply soldered from a through hole kit, then tested and measured.
 
