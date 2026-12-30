@@ -11,6 +11,16 @@ I need an adjustable, current limited power source to test my own circuits safel
 - Measured with this adapter: 0–22.6 V with no load, tested up to about 0.53 A so far
 - Parts: 3× TL081 op-amps, D1047 power transistor, 0.47 Ω/5 W current-sense resistor
 
+## Schematic
+![Schematic of the bench power supply](kicad/bench-power-supply-schematic.png)
+
+Open the [PDF](kicad/bench-power-supply-schematic.pdf) or the [KiCad file](kicad/bench-power-supply.kicad_sch).
+
+- Drawn in KiCad 10, with AI help. KiCad's electrical rules check shows 0 errors and 0 warnings.
+- The drawing is marked "unverified" because I made it before testing the board. On Dec 29 I checked the main connections on the real board against it with a multimeter, and every check passed (see Test below).
+- The trimmer RV1 is 100K in the design, but the kit came with a 10K one, and that is what is fitted.
+- The circuit is not my own design. It is based on the [0-30 V stabilized power supply from Electronics Lab](https://electronics-lab.com/project/0-30-vdc-stabilized-power-supply-with-current-control-0-002-3-a/).
+
 ## Build log
 | Date | What I did |
 |---|---|
